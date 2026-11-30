@@ -149,7 +149,7 @@ while the domain keeps deepening.
 ## Hydration path
 
 `manuscript_variables.generate_variables()` drives the provider once, reads
-`manuscript/config.yaml`, and returns the full `{{TOKEN}}` map. Two of its
+`docs/manuscript/config.yaml`, and returns the full `{{TOKEN}}` map. Two of its
 inventories are *measured*, not typed: `domain_module_names()` lists the
 package directory (minus `__init__`, `mission`, `manuscript_variables`), and
 `gadget_names()` reads the registration table. The strict measured-metrics gate

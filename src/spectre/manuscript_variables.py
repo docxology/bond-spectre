@@ -1,7 +1,7 @@
 """Manuscript variable hydration for the Spectre / NINE EYES package.
 
-Every ``{{TOKEN}}`` in ``manuscript/NN_*.md`` resolves through
-:func:`generate_variables`, which reads ``manuscript/config.yaml`` plus the
+Every ``{{TOKEN}}`` in ``docs/manuscript/NN_*.md`` resolves through
+:func:`generate_variables`, which reads ``docs/manuscript/config.yaml`` plus the
 *measured* output of the deterministic NINE EYES mission provider. Metrics are
 never hand-authored in prose: they flow through this module (and the mission's
 ``execute`` step) so the manuscript cannot drift from the code it describes.
@@ -44,7 +44,7 @@ __all__ = [
 
 # .../spectre/src/spectre/manuscript_variables.py -> parents[2] == project root
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "manuscript" / "config.yaml"
+DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "docs/manuscript" / "config.yaml"
 DEFAULT_LEDGER_PATH = PACKAGE_ROOT / "data" / "claim_ledger.yaml"
 
 _TOKEN_RE = re.compile(r"\{\{[A-Z0-9_]+\}\}")
@@ -75,11 +75,11 @@ _RELEASE_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def release_date(config: dict[str, Any]) -> str:
-    """The committed release date from ``manuscript/config.yaml``.
+    """The committed release date from ``docs/manuscript/config.yaml``.
 
     This is the manuscript's only date, and it is a *committed input*, not a
     wall clock: hydration must be a pure function of the tree so the
-    byte-identical regeneration claim in ``manuscript/06_reproducibility.md``
+    byte-identical regeneration claim in ``docs/manuscript/06_reproducibility.md``
     is true rather than aspirational. A missing or malformed ``paper.date``
     fails loudly instead of silently falling back to ``datetime.now`` — that
     fallback is exactly the breach this function exists to prevent.
@@ -129,7 +129,7 @@ def load_claim_ledger(ledger_path: str | Path | None = None) -> dict[str, dict[s
 
 
 def load_manuscript_config(config_path: str | Path | None = None) -> dict[str, Any]:
-    """Load and validate ``manuscript/config.yaml`` (or an explicit path)."""
+    """Load and validate ``docs/manuscript/config.yaml`` (or an explicit path)."""
     path = Path(config_path) if config_path is not None else DEFAULT_CONFIG_PATH
     if not path.is_file():
         raise FileNotFoundError(f"manuscript config not found: {path}")
@@ -189,7 +189,7 @@ def generate_variables(
     """Compute the ``{{TOKEN}}`` → value mapping for the manuscript.
 
     Args:
-        config_path: Override for ``manuscript/config.yaml``.
+        config_path: Override for ``docs/manuscript/config.yaml``.
         require_outputs: When True (default), verify the mission produced
             measured metrics — the strict-mode gate.
         provider: Mission runner to measure; defaults to the canonical NINE
@@ -279,7 +279,7 @@ def resolve_manuscript_tree(
 
     Returns the output directory and the sorted list of resolved file names.
     """
-    manuscript_dir = Path(manuscript_dir) if manuscript_dir is not None else PACKAGE_ROOT / "manuscript"
+    manuscript_dir = Path(manuscript_dir) if manuscript_dir is not None else PACKAGE_ROOT / "docs/manuscript"
     output_dir = Path(output_dir) if output_dir is not None else PACKAGE_ROOT / "output" / "manuscript"
     resolved: list[str] = []
     for source in sorted(manuscript_dir.glob("[0-9][0-9]_*.md")):

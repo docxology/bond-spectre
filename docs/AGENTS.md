@@ -29,7 +29,7 @@ real algorithm over the canonical dataset defined in `src/spectre/mission.py`.
 | Add a gadget | `_GADGETS` in `src/spectre/mission.py` | `tests/test_mission.py` |
 | Add a figure | `src/spectre/figures/` + a thin call in `scripts/generate_figures.py` | `scripts/generate_figures.py`, `tests/test_figures.py` |
 | Add a CLI phase | `scripts/*.py` (thin only) | `tests/test_scripts_smoke.py` |
-| Fix prose | `manuscript/NN_*.md` | the token cross-reference test |
+| Fix prose | `docs/manuscript/NN_*.md` | the token cross-reference test |
 
 Never invert that table. Business logic in `scripts/` and hand-authored metrics
 in prose are the two failure modes this package is built to make impossible.
@@ -61,7 +61,7 @@ before the fleet does.
 2. No wall-clock in persisted artifacts, *including the hydrated manuscript*:
    `Provenance.wall_time_s` is `0.0` by construction, and
    `manuscript_variables.generate_variables()` never calls `datetime.now()` —
-   the manuscript's date is `paper.date` from `manuscript/config.yaml`, a
+   the manuscript's date is `paper.date` from `docs/manuscript/config.yaml`, a
    committed input. Until 2026-08-05 a `GENERATION_TIMESTAMP` token did read
    the wall clock into `output/manuscript/06_reproducibility.md`, which made
    the byte-identical claim false while every test stayed green; the binding
@@ -104,7 +104,7 @@ git add -A && git commit -m "spectre: <what changed>"
   for the sanctioned pattern.
 - A `bond_api` import in any of the six domain modules. `tests/test_domain_isolation.py`
   proves the core imports in a subprocess without `bond_api` on the path.
-- A hand-typed number in `manuscript/*.md` prose.
+- A hand-typed number in `docs/manuscript/*.md` prose.
 - A guard or assertion that cannot fail (a validation branch unreachable from
   its only call site, a `try/except` that swallows, a test asserting only that
   a function returned). If you find one, delete it or make it reachable and
@@ -117,4 +117,4 @@ git add -A && git commit -m "spectre: <what changed>"
 1. [`../AGENTS.md`](../AGENTS.md) — the rulebook.
 2. [`architecture.md`](architecture.md) — module-by-module boundaries.
 3. [`testing_philosophy.md`](testing_philosophy.md) — before writing a test.
-4. [`../manuscript/AGENTS.md`](../manuscript/AGENTS.md) — before editing prose.
+4. [`manuscript/AGENTS.md`](manuscript/AGENTS.md) — before editing prose.
