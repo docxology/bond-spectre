@@ -18,7 +18,7 @@ from spectre.manuscript_variables import (
 from spectre.mission import PROVIDER, gadget_names
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
-MANUSCRIPT_DIR = PACKAGE_ROOT / "manuscript"
+MANUSCRIPT_DIR = PACKAGE_ROOT / "docs/manuscript"
 
 
 class TestLoadConfig:

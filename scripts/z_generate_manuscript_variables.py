@@ -1,6 +1,6 @@
 """NINE EYES — manuscript variable hydration script (runs LAST).
 
-Computes every ``{{TOKEN}}`` for the manuscript from ``manuscript/config.yaml``
+Computes every ``{{TOKEN}}`` for the manuscript from ``docs/manuscript/config.yaml``
 plus the deterministic NINE EYES mission metrics, writes
 ``output/data/manuscript_variables.json``, and resolves the token-substituted
 manuscript tree to ``output/manuscript/``.
