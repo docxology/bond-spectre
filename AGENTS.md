@@ -42,7 +42,7 @@ distribution identity, Python selection, dependency provenance, and citation met
    `tests/test_regeneration_determinism.py` is the gate.
 5. **No hardcoded metrics in prose** — every number flows through
    `manuscript_variables.generate_variables()` from the measured mission
-   `execute()` output. Never hand-author a metric in `manuscript/*.md`. This
+   `execute()` output. Never hand-author a metric in `docs/manuscript/*.md`. This
    includes counts of the package's own parts: module and gadget inventories are
    measured from the code.
 6. **No gate that cannot fail** — a validation branch unreachable from its only
@@ -114,7 +114,7 @@ failure — re-run it with the sandbox disabled.
 2. `docs/AGENTS.md` — change routing, frozen surface, rejection criteria.
 3. `docs/architecture.md` — module-by-module boundaries, before touching `src/`.
 4. `docs/testing_philosophy.md` — before writing or modifying any test file.
-5. `manuscript/AGENTS.md` and `manuscript/SYNTAX.md` — before editing prose.
+5. `docs/manuscript/AGENTS.md` and `docs/manuscript/SYNTAX.md` — before editing prose.
 
 ## Declared integration point
 
