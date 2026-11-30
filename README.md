@@ -54,7 +54,7 @@ The branches group implemented capabilities; they do not imply a runtime order.
 | `src/spectre/infiltration.py` | Round-based compromise cascade through the brotherhood, expected-compromise fraction, leadership hit rate, mean rounds to leadership over fixed-seed trials |
 | `src/spectre/signal_cover.py` | Agency × target coverage matrix, greedy set cover (Johnson), per-target coverage counts, uncovered targets, multi-sensor redundancy index |
 | `src/spectre/mission.py` | The FROZEN `bond_api` `MissionProvider` adapter + the canonical dataset + gadget registration (the only module that imports `bond_api`) |
-| `src/spectre/manuscript_variables.py` | Computes every manuscript token from `manuscript/config.yaml` plus the measured mission output |
+| `src/spectre/manuscript_variables.py` | Computes every manuscript token from `docs/manuscript/config.yaml` plus the measured mission output |
 | `src/spectre/figures/networks.py` | Deterministic matplotlib figures: the network flow-centralization figure and the brotherhood compromise-cascade figure |
 
 Every metric in the manuscript is **measured** — computed by the deterministic
@@ -153,7 +153,7 @@ real run — this README states the gate, not a figure that can go stale.
 
 - [`AGENTS.md`](AGENTS.md) — the package rulebook.
 - [`docs/`](docs/README.md) — architecture, agent instructions, testing philosophy.
-- [`manuscript/`](manuscript/README.md) — the publication surface and token protocol.
+- [`docs/manuscript/`](docs/manuscript/README.md) — the publication surface and token protocol.
 - [`TODO.md`](TODO.md) — open work (correctness, verification, documentation,
   extension), accepted limitations, and the verification gates.
 - [`data/claim_ledger.yaml`](data/claim_ledger.yaml) — one row per measured manuscript token: recorded value, producing function, artifact path. Reconciled by `tests/test_claim_ledger.py`.

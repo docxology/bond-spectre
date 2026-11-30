@@ -7,7 +7,7 @@ This directory holds the manuscript prose sections (`NN_*.md`) and
 
 Every numeric/metric value in prose **must** use a `{{TOKEN}}`. Tokens are
 computed by `src/spectre/manuscript_variables.py::generate_variables()` from
-`manuscript/config.yaml` plus the *measured* output of the deterministic NINE
+`docs/manuscript/config.yaml` plus the *measured* output of the deterministic NINE
 EYES mission provider — never hand-author a metric in prose.
 
 Pipeline:
