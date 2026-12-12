@@ -3,19 +3,19 @@
 The publication surface of the `spectre` BOND film package. Prose lives here;
 every number in it is computed elsewhere and injected as a `{{TOKEN}}`.
 
-## Contents
+## Sections
 
 | File | Role |
 | --- | --- |
-| `00_abstract.md` | What the package models and the headline measured results |
-| `01_introduction.md` | The Nine Eyes / SPECTRE setting and the intelligence questions asked |
-| `02_methodology.md` | The six models: centralization, cell structure, geometry, interception, cascade, cover |
-| `03_results.md` | Measured values over the canonical dataset, plus the network figure |
-| `04_conclusion.md` | What the measurements mean and what carries over |
-| `05_experimental_setup.md` | The canonical dataset, determinism guarantees, software environment |
-| `06_reproducibility.md` | Exact regeneration commands, provenance, gates |
-| `07_scope_and_related_work.md` | What is and is not claimed; related work per module; threats to validity |
-| `99_references.md` | Human-readable reference list mirroring `references.bib` |
+| [`00_abstract.md`](00_abstract.md) | What the package models and the headline measured results |
+| [`01_introduction.md`](01_introduction.md) | The Nine Eyes / SPECTRE setting and the intelligence questions asked |
+| [`02_methodology.md`](02_methodology.md) | The six models: centralization, cell structure, geometry, interception, cascade, cover |
+| [`03_results.md`](03_results.md) | Measured values over the canonical dataset, plus the network figure |
+| [`04_conclusion.md`](04_conclusion.md) | What the measurements mean and what carries over |
+| [`05_experimental_setup.md`](05_experimental_setup.md) | The canonical dataset, determinism guarantees, software environment |
+| [`06_reproducibility.md`](06_reproducibility.md) | Exact regeneration commands, provenance, gates |
+| [`07_scope_and_related_work.md`](07_scope_and_related_work.md) | What is and is not claimed; related work per module; threats to validity |
+| [`99_references.md`](99_references.md) | Human-readable reference list mirroring `references.bib` |
 | `references.bib` | BibTeX entries — real, checkable sources only |
 | `config.yaml` | Paper metadata, authors, keywords, render toggles, testing tolerances |
 | `preamble.md` | LaTeX packages and the NINE EYES notation macros |
@@ -43,6 +43,22 @@ uv run python scripts/z_generate_manuscript_variables.py  # tokens + resolved tr
 The resolved, token-substituted copies land in `output/manuscript/` — that
 directory is generated and git-ignored, so edit the sources here, never the
 output.
+
+## Render
+
+Render the hydrated sections to a PDF with Pandoc and XeLaTeX:
+
+```bash
+cd docs/manuscript
+pandoc --standalone --fail-if-warnings --pdf-engine=xelatex \
+  --metadata-file=config.yaml \
+  --citeproc --bibliography=references.bib \
+  [0-9][0-9]_*.md -o working-draft.pdf
+```
+
+Prerequisites: Pandoc with `--citeproc`, a XeLaTeX installation, plus
+`config.yaml` and `references.bib` in this directory. Output:
+`docs/manuscript/working-draft.pdf`.
 
 ## Adding a section
 
