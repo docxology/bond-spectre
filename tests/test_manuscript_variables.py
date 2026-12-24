@@ -97,6 +97,20 @@ class TestResolveTree:
         with pytest.raises(ValueError):
             resolve_manuscript_tree({"KNOWN": "x"}, manuscript_dir=manuscript)
 
+    def test_missing_directory_raises(self, tmp_path: Path) -> None:
+        with pytest.raises(FileNotFoundError, match="manuscript directory not found"):
+            resolve_manuscript_tree(
+                {"KNOWN": "x"},
+                manuscript_dir=tmp_path / "missing",
+                output_dir=tmp_path,
+            )
+
+    def test_empty_directory_raises(self, tmp_path: Path) -> None:
+        manuscript = tmp_path / "ms"
+        manuscript.mkdir()
+        with pytest.raises(ValueError, match="no manuscript sections found"):
+            resolve_manuscript_tree({"KNOWN": "x"}, manuscript_dir=manuscript, output_dir=tmp_path)
+
 
 class _EmptyMission:
     """A real (non-mock) mission runner that measures nothing.

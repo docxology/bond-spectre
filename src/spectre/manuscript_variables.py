@@ -281,8 +281,13 @@ def resolve_manuscript_tree(
     """
     manuscript_dir = Path(manuscript_dir) if manuscript_dir is not None else PACKAGE_ROOT / "docs/manuscript"
     output_dir = Path(output_dir) if output_dir is not None else PACKAGE_ROOT / "output" / "manuscript"
+    if not manuscript_dir.is_dir():
+        raise FileNotFoundError(f"manuscript directory not found: {manuscript_dir}")
+    sources = sorted(manuscript_dir.glob("[0-9][0-9]_*.md"))
+    if not sources:
+        raise ValueError(f"no manuscript sections found in {manuscript_dir}")
     resolved: list[str] = []
-    for source in sorted(manuscript_dir.glob("[0-9][0-9]_*.md")):
+    for source in sources:
         text = source.read_text(encoding="utf-8")
         for token, value in variables.items():
             text = text.replace("{{" + token + "}}", value)

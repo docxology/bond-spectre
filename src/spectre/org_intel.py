@@ -246,7 +246,7 @@ def exposure(brotherhood: Brotherhood, operative: str) -> set[str]:
         if superior == operative:
             turned.add(member)
     cell = brotherhood.cell_of.get(operative)
-    if cell is not None:
+    if cell is not None and cell != NO_CELL:
         for member, member_cell in brotherhood.cell_of.items():
             if member_cell == cell:
                 turned.add(member)
