@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from spectre.org_intel import (
+    NO_CELL,
     Brotherhood,
     HierarchyStats,
     build_org,
@@ -154,6 +155,11 @@ class TestExposure:
         assert "Blofeld" in turned
         # Direct subordinates of the apex
         assert "Oberhauser" in turned or "White" in turned
+
+    def test_no_cell_sentinel_does_not_link_unassigned_operatives(self) -> None:
+        org = build_org(("A", "B", "C"), {"A": NO_CELL, "B": NO_CELL, "C": "cell"}, {})
+        assert cell_membership(org) == {"cell": ("C",)}
+        assert exposure(org, "A") == {"A"}
 
 
 class TestBuildOrgErrorBranches:

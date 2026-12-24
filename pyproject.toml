@@ -1,9 +1,9 @@
 # SPECTRE Configuration — NINE EYES surveillance-network mission package
 # This file carries its own [tool.ruff] table, so ruff reads it instead of the
 # suite root's config — ruff selects the nearest configuration and does not
-# merge a parent's, so the rule set and line length here are ruff's defaults, in
-# the suite as much as in a clone (TODO.md V5). The table excludes the vendored
-# copy from both ruff and mypy.
+# merge a parent's. The table restores the tree's 120-column layout and the
+# classic default rule set, and excludes the vendored copy and the fleet
+# vendor checker from both ruff and mypy.
 
 [build-system]
 requires = ["setuptools>=61.0"]
@@ -96,4 +96,10 @@ ignore_missing_imports = true
 
 [tool.ruff]
 # The vendored copies are byte-identical to upstream and must stay that way.
-extend-exclude = ["vendor"]
+# scripts/vendor.py is the fleet-identical checker, formatted at ruff's default
+# 88 columns; the rest of the tree is 120-column.
+line-length = 120
+extend-exclude = ["vendor", "scripts/vendor.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

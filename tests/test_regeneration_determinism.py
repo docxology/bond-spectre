@@ -39,7 +39,7 @@ from spectre.manuscript_variables import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = PROJECT_ROOT / "scripts"
-MANUSCRIPT_DIR = PROJECT_ROOT / "manuscript"
+MANUSCRIPT_DIR = PROJECT_ROOT / "docs" / "manuscript"
 
 #: Long enough that a re-introduced ISO-8601 stamp at second resolution — the
 #: exact shape of the defect this file exists to prevent — differs between the
@@ -99,10 +99,16 @@ class TestArtifactSetRegeneratesByteIdentical:
         first_dir = tmp_path / "first"
         second_dir = tmp_path / "second"
 
-        resolve_manuscript_tree(generate_variables(), manuscript_dir=MANUSCRIPT_DIR, output_dir=first_dir)
+        _, first_resolved = resolve_manuscript_tree(
+            generate_variables(), manuscript_dir=MANUSCRIPT_DIR, output_dir=first_dir
+        )
+        assert first_resolved, "no manuscript sections were resolved"
         time.sleep(_TICK_S)
-        resolve_manuscript_tree(generate_variables(), manuscript_dir=MANUSCRIPT_DIR, output_dir=second_dir)
+        _, second_resolved = resolve_manuscript_tree(
+            generate_variables(), manuscript_dir=MANUSCRIPT_DIR, output_dir=second_dir
+        )
 
+        assert first_resolved == second_resolved
         assert _digests(first_dir) == _digests(second_dir)
 
     def test_no_token_value_changes_across_a_wall_clock_tick(self) -> None:
