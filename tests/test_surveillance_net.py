@@ -96,6 +96,10 @@ class TestGroupCentralization:
         with pytest.raises(ValueError):
             group_centralization({"a": 1.0}, maximum_score=0.0)
 
+    def test_maximum_below_observed_raises(self) -> None:
+        with pytest.raises(ValueError, match="at least the largest observed score"):
+            group_centralization({"a": 5.0, "b": 0.0}, maximum_score=1.0)
+
 
 class TestBetweenness:
     def test_path_middle_is_between(self) -> None:
@@ -132,6 +136,10 @@ class TestHerfindahl:
     def test_zero_total_raises(self) -> None:
         with pytest.raises(ValueError):
             herfindahl_index([0.0, 0.0])
+
+    def test_negative_value_raises(self) -> None:
+        with pytest.raises(ValueError, match="non-negative"):
+            herfindahl_index([-1.0, 2.0])
 
 
 class TestDataShare:

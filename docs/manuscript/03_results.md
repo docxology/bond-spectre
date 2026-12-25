@@ -47,7 +47,7 @@ seeded cascade realizations. This is an estimated expectation, not a single
 draw; individual realizations range widely either side of it, and no single
 realization is quoted anywhere in this report.
 
-![The Nine Eyes agency network. Node area is betweenness centrality and arrows are directed data flows. The largest sender (ringed, marked ▸) has betweenness exactly 0 — no shortest path passes through a pure source — so it is drawn at the minimum node size despite originating most of the traffic; the figure title names both readings.](figures/network_flow_centralization.png){#fig:network_flow_centralization}
+![The Nine Eyes agency network. Node area is betweenness centrality and arrows are directed data flows. The largest sender (ringed, marked $\triangleright$) has betweenness exactly 0 — no shortest path passes through a pure source — so it is drawn at the minimum node size despite originating most of the traffic; the figure title names both readings.](figures/network_flow_centralization.png){#fig:network_flow_centralization}
 
 ## Criminal-org cell model
 

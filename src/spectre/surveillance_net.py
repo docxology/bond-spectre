@@ -204,7 +204,9 @@ def group_centralization(scores: dict[str, float], *, maximum_score: float | Non
             degree); defaults to the observed maximum.
 
     Raises:
-        ValueError: If ``scores`` is empty or ``maximum_score`` is not positive.
+        ValueError: If ``scores`` is empty, any score is non-finite,
+            ``maximum_score`` is not positive, or it is below the largest
+            observed score.
     """
     if not scores:
         raise ValueError("scores must not be empty")
@@ -217,6 +219,8 @@ def group_centralization(scores: dict[str, float], *, maximum_score: float | Non
     cap = maximum_score if maximum_score is not None else max(values)
     if cap <= 0:
         raise ValueError("maximum_score must be positive")
+    if cap < max(values):
+        raise ValueError("maximum_score must be at least the largest observed score")
     n = len(values)
     if n < 2:
         return 0.0
@@ -291,7 +295,8 @@ def herfindahl_index(values: Sequence[float]) -> float:
         values: Non-negative flow quantities per agency.
 
     Raises:
-        ValueError: If ``values`` is empty or sums to zero.
+        ValueError: If ``values`` is empty, any value is negative, or the
+            values sum to zero.
     """
     if not values:
         raise ValueError("values must not be empty")
@@ -299,6 +304,8 @@ def herfindahl_index(values: Sequence[float]) -> float:
     for value in floats:
         if not math.isfinite(value):
             raise ValueError("values must all be finite")
+        if value < 0:
+            raise ValueError("values must all be non-negative")
     total = sum(floats)
     if total <= 0:
         raise ValueError("values must sum to a positive total")
