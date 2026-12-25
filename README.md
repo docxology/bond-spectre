@@ -145,9 +145,11 @@ uv run ruff format --check src/ scripts/ tests/
 uv run mypy src/ scripts/
 ```
 
-Achieved coverage and the live test count are recorded in
-[`docs/_generated/COUNTS.md`](docs/_generated/COUNTS.md), regenerated from a
-real run — this README states the gate, not a figure that can go stale.
+Achieved coverage and the test count are recorded in
+[`docs/_generated/COUNTS.md`](docs/_generated/COUNTS.md) as a dated snapshot
+from a real run. The inventory rows are asserted live by the tests; the
+test-count, coverage and statement/branch rows are hand-recorded and can drift
+until the file is refreshed. This README states the gate, not a figure.
 
 ## Documentation
 

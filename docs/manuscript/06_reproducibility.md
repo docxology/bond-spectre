@@ -22,7 +22,7 @@ hydration is a pure function of the committed tree: no wall clock, no untracked
 RNG, no run counter. The single environment-dependent value is the interpreter
 stamp printed at the end of this section (`{{PLATFORM}}`, `{{PYTHON_VERSION}}`),
 which by construction is what changes when the environment changes; the
-manuscript's date is `paper.date` from `manuscript/config.yaml`, a committed
+manuscript's date is `paper.date` from `docs/manuscript/config.yaml`, a committed
 input, not the time of the run. `tests/test_regeneration_determinism.py`
 enforces the claim by regenerating the whole artifact set twice in one test
 run, more than a wall-clock tick apart, and comparing SHA-256 digests file by
@@ -66,5 +66,5 @@ The achieved coverage and test count from the last real run are recorded in
 because a number quoted in prose is a number that can go stale.
 
 Release {{SPECTRE_VERSION}}, dated {{SPECTRE_RELEASE_DATE}} (from
-`manuscript/config.yaml`), hydrated on {{PLATFORM}} with Python
+`docs/manuscript/config.yaml`), hydrated on {{PLATFORM}} with Python
 {{PYTHON_VERSION}}.

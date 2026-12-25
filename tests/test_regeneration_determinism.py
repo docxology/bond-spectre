@@ -1,6 +1,6 @@
 """The gate for the byte-identical regeneration claim.
 
-`README.md`, `AGENTS.md` and `manuscript/06_reproducibility.md` all state that,
+`README.md`, `AGENTS.md` and `docs/manuscript/06_reproducibility.md` all state that,
 within one software environment, regenerating the artifact set reproduces every
 `output/` file byte-for-byte. This module is the only thing that makes that
 statement a claim rather than a wish.

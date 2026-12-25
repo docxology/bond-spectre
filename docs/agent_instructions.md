@@ -117,20 +117,17 @@ git status --short                                   # clean after your commit
 ```
 
 The achieved coverage and test count are recorded in
-[`_generated/COUNTS.md`](_generated/COUNTS.md) — regenerate that file from a
-real run rather than editing the numbers.
+[`_generated/COUNTS.md`](_generated/COUNTS.md) as a dated snapshot from a real
+run — refresh it from a real run rather than editing the numbers by hand. Its
+inventory rows are asserted live by the tests; the test-count, coverage and
+statement/branch rows are hand-recorded and can drift.
 
-`ruff` reads this repository's own `[tool.ruff]` table — created by the vendoring,
-holding only `extend-exclude = ["vendor"]`. Ruff selects the nearest
-configuration and does not merge a parent's, so the rule set and line length are
-ruff's defaults, in the suite as much as in a clone; the suite root's settings no
-longer reach this gate. Measured 2026-11-04 with ruff 0.16.1: `ruff check` is red
-either way — 44 findings with the table, 44 with its body replaced by
-`line-length = 120` in the same file, and 44 at the pre-vendoring head under that
-setting — while `ruff format --check` reports 23 of 39 files to reformat under the
-defaults and 1 file, `scripts/vendor.py`, under `line-length = 120` (0 files at the
-pre-vendoring head). It prints its own file counts rather than quoting them here;
-the full control and the decision that the minimal table stays are in `TODO.md`
+`ruff` reads this repository's own `[tool.ruff]` table in `pyproject.toml`:
+`line-length = 120`, `extend-exclude = ["vendor", "scripts/vendor.py"]`, and
+`[tool.ruff.lint] select = ["E4", "E7", "E9", "F"]`. Both `ruff check` and
+`ruff format --check` pass on `main`; run the commands above rather than quoting
+their counts here — ruff prints its own file counts, and the history of the
+earlier red baseline and the vendoring configuration decision is in `TODO.md`
 V5.
 
 ## 5. Determinism checks

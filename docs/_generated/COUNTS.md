@@ -11,9 +11,9 @@ uv run python -c "import sys; sys.path.insert(0,'src'); from spectre.manuscript_
 
 | Metric | Value |
 | --- | --- |
-| Test count | 272 |
+| Test count | 277 |
 | Coverage (line+branch on `src/`) | 100.00% |
-| Statements / branches measured | 999 / 396 |
+| Statements / branches measured | 1008 / 404 |
 | Domain modules | 6 (infiltration, network_geometry, org_intel, signal_cover, surveillance_net, traffic_intel) |
 | Mission stages | 5 (brief, recon, plan, execute, debrief) |
 | Plan steps | 6 |
@@ -23,9 +23,11 @@ uv run python -c "import sys; sys.path.insert(0,'src'); from spectre.manuscript_
 | Manuscript sections resolved | 9 (00–07, 99) |
 | Bibliography entries | 15 |
 
-Hand-recorded snapshot, dated **2026-11-03** (272 tests, CPython 3.14.9): the test-count, coverage
+Hand-recorded snapshot, dated **2026-12-24** (277 tests, CPython 3.14.10): the test-count, coverage
 percentage and statement/branch rows are read off the run that produced the coverage table above and
-nothing fails when they drift. The rows below are the ones asserted live. The module, gadget,
+nothing fails when they drift; refresh them from a real run when the snapshot is quoted. The inventory
+rows (domain modules, mission stages, gadgets, plan steps, tokens, sections, bibliography) are the ones
+asserted live. The module, gadget,
 plan-step and token counts are additionally asserted live by
 `tests/test_manuscript_variables.py::TestMeasuredInventories`, so drift between
 the code and those rows fails the suite rather than sitting here quietly. Those

@@ -1,6 +1,6 @@
 """Reconciliation gate for ``data/claim_ledger.yaml``.
 
-The README and ``manuscript/06_reproducibility.md`` both say the ledger
+The README and ``docs/manuscript/06_reproducibility.md`` both say the ledger
 carries the current value of *every* measured claim. Before this file that was
 prose: the ledger held 11 rows against ~30 measured tokens and nothing checked
 either the coverage or the values. These tests make the sentence enforceable —

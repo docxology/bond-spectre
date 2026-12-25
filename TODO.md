@@ -53,7 +53,7 @@ today.
 > C2, C3, E2, V3, D2 and the V1 sort-key half, and V2 carries its own closure
 > note (2026-08-05). The rows below keep the original finding text; the closure
 > evidence lives in that section's table. The verification block further down
-> has been re-measured — its live counts are 272 passed / 100.00%.
+> has been re-measured — its live counts are 277 passed / 100.00%.
 
 ### Correctness
 
@@ -150,8 +150,8 @@ restriction — re-run with the sandbox disabled. If you touch `pyproject.toml`,
 sync with `uv sync --all-extras` (a bare `uv sync` prunes pytest).
 
 ```bash
-# 1. Tests + coverage gate — expect 272 passed, 100.00% line+branch on src/
-#    (999 statements, 396 branches)
+# 1. Tests + coverage gate — expect 277 passed, 100.00% line+branch on src/
+#    (1008 statements, 404 branches)
 uv run pytest tests/ --cov=src --cov-fail-under=90
 
 # 2. Zero mocks — expect no code match; the only hits are the rule's own text in
@@ -161,15 +161,8 @@ grep -rnE "MagicMock|@patch|create_autospec|unittest\.mock" tests/ || echo Clean
 # 3. Pure core is bond-api-free — must list ONLY src/spectre/mission.py
 grep -l "bond_api" src/spectre/*.py
 
-# 4. Lint + types — mypy only. ruff check and ruff format --check are RED on
-#    main and were red before the vendoring change: 44 findings (28 auto-fixable)
-#    and 23 files to reformat, identical counts at the baseline commit and at
-#    this branch's head, both measured under ruff's defaults. The vendoring's own
-#    [tool.ruff] table is what selects those defaults; with its body replaced by
-#    line-length = 120 in the same file the check count is still 44 and the
-#    format row is 1 file, scripts/vendor.py, against 44 findings and 0 files at
-#    the baseline under that setting (V5). The Toolchain row in "Open work"
-#    carries that debt; this step is not a green light today.
+# 4. Lint + types — all green on main (pyproject.toml: line-length 120,
+#    extend-exclude vendor + scripts/vendor.py, lint rules E4/E7/E9/F)
 uv run ruff check src/ scripts/ tests/
 uv run ruff format --check src/ scripts/ tests/
 uv run mypy src/ scripts/          # expect "Success: no issues found in 20 source files"

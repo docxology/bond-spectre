@@ -79,9 +79,9 @@ uv run pytest tests/ --cov=src --cov-fail-under=90
 Branch coverage is on (`[tool.coverage.run] branch = true`), which is the
 point: line coverage alone would let a validation `if` be entered but never
 taken. The achieved figure and test count are recorded in
-[`_generated/COUNTS.md`](_generated/COUNTS.md) from a real run — regenerate it,
-never hand-edit it, and never quote a coverage number in prose that a command
-did not just print.
+[`_generated/COUNTS.md`](_generated/COUNTS.md) as a dated snapshot from a real
+run; its inventory rows are asserted live, while the test-count/coverage rows
+are hand-recorded and refreshed from a real run, never quoted as a prose figure.
 
 ## Error-branch principle
 
@@ -125,7 +125,7 @@ you cannot make it fire, the guard is decoration — remove it.
 ## The live cross-reference gate
 
 `test_manuscript_variables.py::TestLiveReference` reads every
-`manuscript/NN_*.md`, extracts every `{{TOKEN}}`, and fails if any of them is
+`docs/manuscript/NN_*.md`, extracts every `{{TOKEN}}`, and fails if any of them is
 absent from `generate_variables()`. That is what makes "no hand-authored
 metrics" enforceable rather than aspirational: a number added to prose without
 a backing computation cannot be spelled as a token, and a token without a

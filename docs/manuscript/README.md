@@ -46,19 +46,56 @@ output.
 
 ## Render
 
-Render the hydrated sections to a PDF with Pandoc and XeLaTeX:
+Render the hydrated sections to a PDF with Pandoc and XeLaTeX. Build and
+hydrate first (commands above), then supply Pandoc with the top-level
+title/subtitle from `config.yaml` and the notation macros extracted from
+`preamble.md`:
 
-```bash
-cd docs/manuscript
+~~~bash
+# Flatten config.yaml's paper metadata and extract the preamble LaTeX block
+uv run python - <<'PY'
+from pathlib import Path
+import re
+import yaml
+
+root = Path(".")
+config = yaml.safe_load((root / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
+paper = config["paper"]
+metadata = {
+    "title": paper["title"],
+    "subtitle": paper.get("subtitle", ""),
+    "date": paper.get("date", ""),
+    "author": [author["name"] for author in config.get("authors", [])],
+}
+render_dir = root / "output" / "render"
+render_dir.mkdir(parents=True, exist_ok=True)
+(render_dir / "metadata.yaml").write_text(yaml.safe_dump(metadata, sort_keys=False), encoding="utf-8")
+
+preamble = (root / "docs/manuscript/preamble.md").read_text(encoding="utf-8")
+match = re.search(r"```latex\n(.*?)\n```", preamble, re.S)
+if match is None:
+    raise SystemExit("preamble.md has no fenced latex block")
+(render_dir / "preamble.tex").write_text(match.group(1) + "\n", encoding="utf-8")
+PY
+
+# Render the hydrated tree (tokens substituted, figures mirrored)
 pandoc --standalone --fail-if-warnings --pdf-engine=xelatex \
-  --metadata-file=config.yaml \
-  --citeproc --bibliography=references.bib \
-  [0-9][0-9]_*.md -o working-draft.pdf
-```
+  --resource-path=output/manuscript \
+  --include-in-header=output/render/preamble.tex \
+  --metadata-file=output/render/metadata.yaml \
+  --filter pandoc-crossref \
+  --citeproc --bibliography=docs/manuscript/references.bib \
+  output/manuscript/[0-9][0-9]_*.md -o output/working-draft.pdf
+~~~
 
-Prerequisites: Pandoc with `--citeproc`, a XeLaTeX installation, plus
-`config.yaml` and `references.bib` in this directory. Output:
-`docs/manuscript/working-draft.pdf`.
+The input glob is the resolved tree in `output/manuscript/`, never the raw
+sources: the hydrated copies have every `{{TOKEN}}` substituted and sit beside
+the mirrored `figures/` directory. `preamble.tex` carries the notation macros
+(`\Cindex`, `\HHI`, `\Eff`, …) and `metadata.yaml` carries
+`paper.title`/`paper.subtitle` at the top level where Pandoc reads them.
+
+Prerequisites: Pandoc with `--citeproc`, `pandoc-crossref`, and a XeLaTeX
+installation. Output: `output/working-draft.pdf`.
 
 ## Adding a section
 
