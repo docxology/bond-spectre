@@ -163,3 +163,7 @@ until the file is refreshed. This README states the gate, not a figure.
 This repository is the published standalone snapshot of the `spectre` package
 (`github.com/docxology/bond-spectre`); the BOND suite's own working tree, where
 the package lives as `projects/working/bond/spectre`, stays local-only.
+
+## License
+
+This repository is released under the MIT License; see [LICENSE](LICENSE).

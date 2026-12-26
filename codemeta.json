@@ -1,9 +1,9 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "name": "Spectre: NINE EYES — Special-Agent Mission Software",
+  "name": "bond-spectre",
   "identifier": "spectre",
-  "description": "BOND film package for Spectre (2015), mission codename NINE EYES. Six pure, deterministic analysis modules: surveillance-network data-flow centralization and betweenness; criminal-organisation cell structure and compartmentalization; connectivity geometry, articulation points and critical nodes; volume-weighted traffic interception and budgeted monitoring; compromise cascades through the brotherhood; and sensor-placement set cover with coverage redundancy. Deterministic, zero-mock, protocol-driven.",
+  "description": "NINE EYES — surveillance-network, criminal-org intelligence, and network-geometry analysis for the BOND film suite (Spectre, 2015)",
   "version": "0.1.0",
   "license": "https://spdx.org/licenses/MIT",
   "author": [
@@ -27,5 +27,7 @@
     "sensor-placement set cover",
     "deterministic reproducibility"
   ],
-  "programmingLanguage": "Python"
+  "programmingLanguage": "Python",
+  "codeRepository": "https://github.com/docxology/bond-spectre",
+  "dateModified": "2026-12-26"
 }
