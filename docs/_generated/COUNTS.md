@@ -23,7 +23,7 @@ uv run python -c "import sys; sys.path.insert(0,'src'); from spectre.manuscript_
 | Manuscript sections resolved | 9 (00–07, 99) |
 | Bibliography entries | 15 |
 
-Hand-recorded snapshot, dated **2026-12-24** (277 tests, CPython 3.14.10): the test-count, coverage
+Generated snapshot, refreshed 2026-12-25 on CPython 3.14.10 by `scripts/z_generate_counts.py`: the test-count, coverage
 percentage and statement/branch rows are read off the run that produced the coverage table above and
 nothing fails when they drift; refresh them from a real run when the snapshot is quoted. The inventory
 rows (domain modules, mission stages, gadgets, plan steps, tokens, sections, bibliography) are the ones
