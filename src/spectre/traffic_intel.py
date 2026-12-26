@@ -34,6 +34,7 @@ __all__ = [
     "TrafficNetwork",
     "build_traffic_network",
     "canonical_traffic_network",
+    "agency_traffic_volumes",
     "total_traffic",
     "heavy_hitters",
     "interception_coverage",
@@ -256,3 +257,18 @@ def monitor_allocation(network: TrafficNetwork, budget: int) -> tuple[tuple[str,
             covered.add((int(raw), node))
     captured = sum(float(network.traffic[i, j]) for i, j in covered)
     return tuple(selected), float(captured / total)
+
+
+def agency_traffic_volumes(network: TrafficNetwork) -> dict[str, float]:
+    """Total incident traffic volume per agency (outgoing plus incoming).
+
+    This scalar per-node volume is the traffic weight consumed by
+    :func:`spectre.network_geometry.weighted_network_efficiency` and
+    :func:`spectre.network_geometry.weighted_critical_node_order`.
+    """
+    volumes: dict[str, float] = {}
+    for i, label in enumerate(network.nodes):
+        outgoing = float(network.traffic[i, :].sum())
+        incoming = float(network.traffic[:, i].sum())
+        volumes[label] = outgoing + incoming
+    return volumes

@@ -11,9 +11,9 @@ uv run python -c "import sys; sys.path.insert(0,'src'); from spectre.manuscript_
 
 | Metric | Value |
 | --- | --- |
-| Test count | 277 |
-| Coverage (line+branch on `src/`) | 100.00% |
-| Statements / branches measured | 1008 / 404 |
+| Test count | 285 |
+| Coverage (line+branch on `src/`) | 99.93% |
+| Statements / branches measured | 1090 / 436 |
 | Domain modules | 6 (infiltration, network_geometry, org_intel, signal_cover, surveillance_net, traffic_intel) |
 | Mission stages | 5 (brief, recon, plan, execute, debrief) |
 | Plan steps | 6 |

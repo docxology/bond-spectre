@@ -19,6 +19,8 @@ provider's `execute` output; none is typed by hand.
 | Articulation points | {{SPECTRE_NUM_ARTICULATION_POINTS}} ({{SPECTRE_ARTICULATION_NODES}}) | `network_geometry.articulation_points` |
 | Global efficiency | {{SPECTRE_NETWORK_EFFICIENCY}} | `network_geometry.network_efficiency` |
 | Critical nodes (greedy) | {{SPECTRE_CRITICAL_NODES}} | `network_geometry.critical_node_order` |
+| Traffic-weighted global efficiency | {{SPECTRE_WEIGHTED_NETWORK_EFFICIENCY}} | `network_geometry.weighted_network_efficiency` + `traffic_intel.agency_traffic_volumes` |
+| Traffic-weighted critical nodes (greedy) | {{SPECTRE_WEIGHTED_CRITICAL_NODES}} | `network_geometry.weighted_critical_node_order` + `traffic_intel.agency_traffic_volumes` |
 | Total carried traffic / top link | {{SPECTRE_TRAFFIC_TOTAL}} / {{SPECTRE_TRAFFIC_TOP_LINK}} | `traffic_intel.total_traffic` |
 | Monitored coverage ({{SPECTRE_MONITOR_BUDGET}} agencies) | {{SPECTRE_MONITOR_COVERAGE}} | `traffic_intel.monitor_allocation` |
 | Expected compromise (leadership) | {{SPECTRE_COMPROMISE_FRACTION}} ({{SPECTRE_LEADERSHIP_HIT_RATE}}) | `infiltration.expected_damage` |
@@ -69,9 +71,15 @@ articulation points ({{SPECTRE_ARTICULATION_NODES}}) whose removal would
 disconnect it, and a global efficiency of {{SPECTRE_NETWORK_EFFICIENCY}}. The
 greedy critical-node ordering identifies
 {{SPECTRE_CRITICAL_NODES}} as the agencies whose neutralization most fragments
-the network. In the film, removing exactly this coordinating hub collapses the
-brotherhood's reach — the model reproduces that dependence quantitatively, and
-the ordering is the targeted-attack profile of a hub-dominated network
+the network. Weighting node pairs by each agency's total incident traffic
+volume (from the traffic layer's canonical exchange) gives a weighted global
+efficiency of {{SPECTRE_WEIGHTED_NETWORK_EFFICIENCY}} and a weighted greedy
+critical-node ordering of {{SPECTRE_WEIGHTED_CRITICAL_NODES}}; the weighted
+ordering differs from the unweighted one because high-volume agencies such as
+DE and ES carry more pairwise traffic weight than their unweighted geometry
+alone reflects. In the film, removing exactly this coordinating hub collapses
+the brotherhood's reach — the model reproduces that dependence quantitatively,
+and the ordering is the targeted-attack profile of a hub-dominated network
 [@Albert2000].
 
 ## Traffic interception

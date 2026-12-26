@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import subprocess
 import sys
 from pathlib import Path
 
@@ -206,6 +207,17 @@ def main(argv: list[str] | None = None) -> int:
             version = None
     # Present the repository name rather than a worktree directory name.
     display_name = root.name.removeprefix("compliance-")
+    try:
+        remote = subprocess.run(
+            ["git", "-C", str(root), "remote", "get-url", "origin"],
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout.strip()
+        if remote:
+            display_name = remote.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
+    except OSError:
+        pass
     content = generate(root, packages, args.source, version).replace(
         f"# API Reference — `{root.name}`", f"# API Reference — `{display_name}`", 1
     )

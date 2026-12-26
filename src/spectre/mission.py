@@ -41,6 +41,8 @@ from spectre.network_geometry import (
     build_adjacency,
     critical_node_order,
     network_efficiency,
+    weighted_critical_node_order,
+    weighted_network_efficiency,
 )
 from spectre.org_intel import (
     Brotherhood,
@@ -66,6 +68,7 @@ from spectre.surveillance_net import (
     uniform_share_index,
 )
 from spectre.traffic_intel import (
+    agency_traffic_volumes,
     canonical_traffic_network,
     heavy_hitters,
     monitor_allocation,
@@ -280,6 +283,10 @@ class MissionProvider:  # noqa: N801 — class name is fixed by the discovery co
 
         # Deepened analyses: traffic interception, compromise cascade, sensor cover.
         traffic = canonical_traffic_network()
+        traffic_volumes = agency_traffic_volumes(traffic)
+        node_weights = [traffic_volumes[label] for label in geometry_nodes]
+        weighted_efficiency = weighted_network_efficiency(geometry_adj, node_weights)
+        weighted_critical = weighted_critical_node_order(geometry_adj, node_weights, k=3)
         traffic_total = total_traffic(traffic)
         top_links = heavy_hitters(traffic, 3)
         monitor_selected, monitor_coverage = monitor_allocation(traffic, budget=3)
@@ -306,6 +313,8 @@ class MissionProvider:  # noqa: N801 — class name is fixed by the discovery co
             "articulation_points": [geometry_nodes[i] for i in articulations],
             "network_efficiency": round(efficiency, 4),
             "critical_nodes": [geometry_nodes[i] for i in critical],
+            "weighted_network_efficiency": round(weighted_efficiency, 4),
+            "weighted_critical_nodes": [geometry_nodes[i] for i in weighted_critical],
             "traffic_total": round(traffic_total, 1),
             "traffic_top_link": f"{top_links[0][0]}->{top_links[0][1]} ({top_links[0][2]:.1f})",
             "monitor_allocation": list(monitor_selected),

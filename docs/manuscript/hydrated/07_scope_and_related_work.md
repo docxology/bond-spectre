@@ -30,9 +30,12 @@ made for it.
 - **Empirical validation.** There is no ground-truth dataset for the modelled
   quantities, so no accuracy claim is made or implied. The results are
   properties of a stated model over stated inputs.
-- **Weighted or temporal graph dynamics.** The geometry and centrality layers
-  are unweighted and static; only the traffic layer carries volumes, and no
-  layer carries time.
+- **Temporal graph dynamics.** No layer carries time. The headline geometry
+  metrics remain unweighted and static; optional traffic-weighted geometry
+  variants (`weighted_network_efficiency` and `weighted_critical_node_order`)
+  weight node pairs by each agency's total incident traffic volume from the
+  canonical traffic exchange, so they pool the two layers for efficiency and
+  critical-node ordering without claiming a temporal model.
 - **Adversarial reaction.** The critical-node ordering and the monitoring
   allocation are one-shot optimizations against a fixed structure; the modelled
   organisation does not rewire in response.
@@ -114,7 +117,9 @@ NINE EYES it obtains through those interfaces.
   expectations. No confidence interval is reported, so the trailing digits of
   those two numbers should not be read as significant; they would move under a
   different base seed or trial count.
-- **Unweighted geometry.** Treating the sharing graph as unweighted for the
-  connectivity layer discards the volume information the traffic layer uses. The
-  two layers deliberately answer different questions and their results should
-  not be pooled.
+- **Unweighted vs weighted geometry.** The headline connectivity metrics treat
+  the sharing graph as unweighted; the traffic-weighted variants weight node
+  pairs by total incident traffic volume and therefore answer a different,
+  volume-aware question. Comparing the four numbers is informative, but they
+  are not interchangeable and the unweighted results are not promoted as
+  volume-aware.

@@ -138,6 +138,9 @@ One step of a cumulative-removal attack: removed set + largest component.
 | `node_removal_impact` | `node_removal_impact(adjacency, node)` | Pairwise-connectivity loss when ``node`` is removed, normalized by baseline. |
 | `robustness_curve` | `robustness_curve(adjacency, nodes, removal_order)` | Simulate cumulative removal and track the giant-component fraction. |
 | `critical_node_order` | `critical_node_order(adjacency, k)` | Rank nodes by descending pairwise-connectivity removal impact. |
+| `weighted_network_efficiency` | `weighted_network_efficiency(adjacency, node_weights)` | Traffic-weighted global efficiency over reachable node pairs. |
+| `weighted_node_removal_impact` | `weighted_node_removal_impact(adjacency, node_weights, node)` | Fractional loss of weighted pairwise connectivity when ``node`` is removed. |
+| `weighted_critical_node_order` | `weighted_critical_node_order(adjacency, node_weights, k)` | Greedy critical-node ordering scored by traffic-weighted connectivity loss. |
 
 
 ## `src.spectre.org_intel`
@@ -256,3 +259,4 @@ A directed traffic volume matrix over agency pairs.
 | `heavy_hitters` | `heavy_hitters(network, k)` | The top-``k`` links by carried volume, descending. |
 | `interception_coverage` | `interception_coverage(network, monitored)` | Fraction of total traffic intercepted when ``monitored`` agencies watch. |
 | `monitor_allocation` | `monitor_allocation(network, budget)` | Greedy budgeted allocation of monitoring agencies. |
+| `agency_traffic_volumes` | `agency_traffic_volumes(network)` | Total incident traffic volume per agency (outgoing plus incoming). |

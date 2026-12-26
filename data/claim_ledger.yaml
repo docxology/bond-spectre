@@ -279,3 +279,19 @@ claims:
     source_tier: generated_metric
     freshness: active
     artifact_path: output/data/manuscript_variables.json
+  - claim_id: weighted-critical-nodes
+    token: SPECTRE_WEIGHTED_CRITICAL_NODES
+    kind: text
+    value: "US, DE, ES"
+    source: "spectre.network_geometry.weighted_critical_node_order(geometry, agency_traffic_volumes(traffic), k=3)"
+    source_tier: generated_metric
+    freshness: active
+    artifact_path: output/data/manuscript_variables.json
+  - claim_id: weighted-network-efficiency
+    token: SPECTRE_WEIGHTED_NETWORK_EFFICIENCY
+    kind: number
+    value: "0.8504"
+    source: "spectre.network_geometry.weighted_network_efficiency(geometry, agency_traffic_volumes(traffic))"
+    source_tier: generated_metric
+    freshness: active
+    artifact_path: output/data/manuscript_variables.json

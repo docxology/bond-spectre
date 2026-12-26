@@ -33,9 +33,12 @@ __all__ = [
     "articulation_points",
     "all_pairs_shortest_paths",
     "network_efficiency",
+    "weighted_network_efficiency",
     "node_removal_impact",
+    "weighted_node_removal_impact",
     "robustness_curve",
     "critical_node_order",
+    "weighted_critical_node_order",
 ]
 
 
@@ -283,6 +286,101 @@ def critical_node_order(adjacency: np.ndarray, k: int | None = None) -> list[int
         current = adjacency[np.ix_(mask, mask)]
         position = {orig: i for i, orig in enumerate(remaining)}
         impacts = {orig: node_removal_impact(current, position[orig]) for orig in remaining}
+        victim = max(remaining, key=lambda orig: impacts[orig])
+        order.append(victim)
+        remaining.remove(victim)
+    return order
+
+
+def _validate_node_weights(node_weights: Sequence[float], n: int) -> np.ndarray:
+    """Validate per-node traffic volumes as a non-negative finite vector."""
+    weights = np.asarray(list(node_weights), dtype=np.float64)
+    if weights.shape != (n,):
+        raise ValueError(f"node_weights must have length {n}, got {weights.shape}")
+    if not np.all(np.isfinite(weights)):
+        raise ValueError("node_weights must be finite")
+    if np.any(weights < 0):
+        raise ValueError("node_weights must be non-negative")
+    return weights
+
+
+def _weighted_pairwise_connectivity(adjacency: np.ndarray, weights: np.ndarray) -> float:
+    """Traffic-volume-weighted connected ordered pairs inside each component."""
+    total = 0.0
+    for component in connected_components(adjacency):
+        indices = sorted(component)
+        component_weight = float(weights[indices].sum())
+        squared = float((weights[indices] ** 2).sum())
+        total += component_weight * component_weight - squared
+    return total
+
+
+def weighted_network_efficiency(adjacency: np.ndarray, node_weights: Sequence[float]) -> float:
+    """Traffic-weighted global efficiency over reachable node pairs.
+
+    Each ordered pair ``(i, j)`` is weighted by ``w_i * w_j`` where ``w`` is a
+    non-negative per-node traffic volume (for example the agency volumes from
+    :func:`spectre.traffic_intel.agency_traffic_volumes`). The weighted
+    efficiency is ``sum_{i != j} w_i*w_j*(1/d_ij) / sum_{i != j} w_i*w_j``,
+    counting unreachable pairs as zero contribution. Returns 0 when fewer than
+    two nodes exist or the total pair weight is zero.
+    """
+    n = len(adjacency)
+    weights = _validate_node_weights(node_weights, n)
+    if n < 2:
+        return 0.0
+    pair_weights = np.outer(weights, weights)
+    np.fill_diagonal(pair_weights, 0.0)
+    denominator = float(pair_weights.sum())
+    if denominator <= 0:
+        return 0.0
+    lengths = all_pairs_shortest_paths(adjacency)
+    total = 0.0
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                continue
+            d = lengths[i].get(j)
+            if d is not None:
+                total += float(pair_weights[i, j]) / d
+    return float(total / denominator)
+
+
+def weighted_node_removal_impact(adjacency: np.ndarray, node_weights: Sequence[float], node: int) -> float:
+    """Fractional loss of weighted pairwise connectivity when ``node`` is removed."""
+    n = len(adjacency)
+    weights = _validate_node_weights(node_weights, n)
+    if n == 0:
+        return 0.0
+    if not 0 <= node < n:
+        raise ValueError(f"node index {node} out of range for a {n}-node graph")
+    baseline = _weighted_pairwise_connectivity(adjacency, weights)
+    mask = np.arange(n) != node
+    reduced = adjacency[np.ix_(mask, mask)]
+    reduced_weights = weights[mask]
+    post = _weighted_pairwise_connectivity(reduced, reduced_weights)
+    if baseline <= 0:
+        return 0.0
+    return float(1.0 - post / baseline)
+
+
+def weighted_critical_node_order(
+    adjacency: np.ndarray, node_weights: Sequence[float], k: int | None = None
+) -> list[int]:
+    """Greedy critical-node ordering scored by traffic-weighted connectivity loss."""
+    n = len(adjacency)
+    weights = _validate_node_weights(node_weights, n)
+    remaining = list(range(n))
+    order: list[int] = []
+    cap = n if k is None else max(0, min(k, n))
+    for _ in range(cap):
+        if len(remaining) <= 1:
+            break
+        mask = np.array(remaining, dtype=int)
+        current = adjacency[np.ix_(mask, mask)]
+        current_weights = weights[mask]
+        position = {orig: i for i, orig in enumerate(remaining)}
+        impacts = {orig: weighted_node_removal_impact(current, current_weights, position[orig]) for orig in remaining}
         victim = max(remaining, key=lambda orig: impacts[orig])
         order.append(victim)
         remaining.remove(victim)
