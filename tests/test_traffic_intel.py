@@ -6,6 +6,7 @@ import pytest
 
 from spectre.traffic_intel import (
     TrafficNetwork,
+    agency_traffic_volumes,
     build_traffic_network,
     canonical_traffic_network,
     heavy_hitters,
@@ -148,3 +149,15 @@ class TestInterceptionOnInboundLinks:
         selected, coverage = monitor_allocation(network, budget=1)
         assert selected == ("alpha",)
         assert coverage == pytest.approx(0.5)
+
+
+class TestAgencyTrafficVolumes:
+    def test_canonical_hub_volume(self) -> None:
+        volumes = agency_traffic_volumes(canonical_traffic_network())
+        assert volumes["US"] == pytest.approx(1130.0)
+        assert volumes["UK"] == pytest.approx(260.0)
+        assert sum(volumes.values()) == pytest.approx(2 * total_traffic(canonical_traffic_network()))
+
+    def test_small_network_counts_both_directions(self) -> None:
+        volumes = agency_traffic_volumes(build_traffic_network(NODES, LINKS))
+        assert volumes == {"US": pytest.approx(150.0), "UK": pytest.approx(125.0), "DE": pytest.approx(75.0)}

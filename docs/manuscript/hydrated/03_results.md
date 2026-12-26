@@ -19,6 +19,8 @@ provider's `execute` output; none is typed by hand.
 | Articulation points | 1 (US) | `network_geometry.articulation_points` |
 | Global efficiency | 0.6806 | `network_geometry.network_efficiency` |
 | Critical nodes (greedy) | US, FR, UK | `network_geometry.critical_node_order` |
+| Traffic-weighted global efficiency | 0.8504 | `network_geometry.weighted_network_efficiency` + `traffic_intel.agency_traffic_volumes` |
+| Traffic-weighted critical nodes (greedy) | US, DE, ES | `network_geometry.weighted_critical_node_order` + `traffic_intel.agency_traffic_volumes` |
 | Total carried traffic / top link | 1360.0 / US->UK (200.0) | `traffic_intel.total_traffic` |
 | Monitored coverage (3 agencies) | 0.9669 | `traffic_intel.monitor_allocation` |
 | Expected compromise (leadership) | 0.4771 (0.58) | `infiltration.expected_damage` |
@@ -69,9 +71,15 @@ articulation points (US) whose removal would
 disconnect it, and a global efficiency of 0.6806. The
 greedy critical-node ordering identifies
 US, FR, UK as the agencies whose neutralization most fragments
-the network. In the film, removing exactly this coordinating hub collapses the
-brotherhood's reach — the model reproduces that dependence quantitatively, and
-the ordering is the targeted-attack profile of a hub-dominated network
+the network. Weighting node pairs by each agency's total incident traffic
+volume (from the traffic layer's canonical exchange) gives a weighted global
+efficiency of 0.8504 and a weighted greedy
+critical-node ordering of US, DE, ES; the weighted
+ordering differs from the unweighted one because high-volume agencies such as
+DE and ES carry more pairwise traffic weight than their unweighted geometry
+alone reflects. In the film, removing exactly this coordinating hub collapses
+the brotherhood's reach — the model reproduces that dependence quantitatively,
+and the ordering is the targeted-attack profile of a hub-dominated network
 [@Albert2000].
 
 ## Traffic interception

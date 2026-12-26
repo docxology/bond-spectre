@@ -16,6 +16,9 @@ from spectre.network_geometry import (
     network_efficiency,
     node_removal_impact,
     robustness_curve,
+    weighted_critical_node_order,
+    weighted_network_efficiency,
+    weighted_node_removal_impact,
 )
 
 
@@ -186,3 +189,56 @@ class TestEfficiencyOnDisconnectedGraph:
     def test_valid_index_still_works(self) -> None:
         _, adj = build_adjacency(("A", "B", "C"), (("A", "B"), ("B", "C")))
         assert node_removal_impact(adj, 1) > 0.0
+
+
+class TestWeightedGeometry:
+    def test_weighted_efficiency_small_path_value(self) -> None:
+        _, adj = build_adjacency(("A", "B", "C"), (("A", "B"), ("B", "C")))
+        # Pair weights from w=[1,2,3]: AB=2, AC=3, BC=6 (ordered total 22).
+        # Distances: AB=1, BC=1, AC=2 -> (2+2+3+3)/22 + (6+6)/(2*22) = 19/22.
+        assert weighted_network_efficiency(adj, [1.0, 2.0, 3.0]) == pytest.approx(19 / 22)
+
+    def test_weighted_efficiency_zero_weight_and_single_node(self) -> None:
+        _, adj = build_adjacency(("A", "B"), (("A", "B"),))
+        assert weighted_network_efficiency(adj, [0.0, 0.0]) == 0.0
+        assert weighted_network_efficiency(np.zeros((1, 1), dtype=int), [5.0]) == 0.0
+
+    def test_weighted_efficiency_validation(self) -> None:
+        _, adj = build_adjacency(("A", "B"), (("A", "B"),))
+        with pytest.raises(ValueError, match="length"):
+            weighted_network_efficiency(adj, [1.0])
+        with pytest.raises(ValueError, match="non-negative"):
+            weighted_network_efficiency(adj, [-1.0, 1.0])
+        with pytest.raises(ValueError, match="finite"):
+            weighted_network_efficiency(adj, [float("nan"), 1.0])
+
+    def test_weighted_node_removal_impact_and_order(self) -> None:
+        _, adj = build_adjacency(("A", "B", "C"), (("A", "B"), ("B", "C")))
+        assert weighted_node_removal_impact(adj, [1.0, 2.0, 3.0], 1) == pytest.approx(1.0)
+        assert weighted_node_removal_impact(adj, [1.0, 2.0, 3.0], 0) == pytest.approx(10 / 22)
+        assert weighted_critical_node_order(adj, [1.0, 2.0, 3.0]) == [1, 0]
+        assert weighted_critical_node_order(adj, [1.0, 2.0, 3.0], k=0) == []
+
+    def test_weighted_node_removal_validation_and_edges(self) -> None:
+        _, adj = build_adjacency(("A", "B"), (("A", "B"),))
+        with pytest.raises(ValueError, match="out of range"):
+            weighted_node_removal_impact(adj, [1.0, 1.0], 2)
+        empty = np.zeros((0, 0), dtype=int)
+        assert weighted_node_removal_impact(empty, [], 0) == 0.0
+        isolated = np.zeros((2, 2), dtype=int)
+        assert weighted_node_removal_impact(isolated, [1.0, 1.0], 0) == 0.0
+
+    def test_canonical_weighted_values(self) -> None:
+        from spectre.mission import NINE_EYES_EDGES, NINE_EYES_NODES, PROVIDER
+        from spectre.traffic_intel import agency_traffic_volumes, canonical_traffic_network
+
+        traffic = canonical_traffic_network()
+        volumes = agency_traffic_volumes(traffic)
+        # Hand-derived from the canonical traffic edge list: US incident volume = 1130.
+        assert volumes["US"] == pytest.approx(1130.0)
+        nodes, adj = build_adjacency(NINE_EYES_NODES, NINE_EYES_EDGES)
+        weights = [volumes[label] for label in nodes]
+        assert weighted_network_efficiency(adj, weights) == pytest.approx(0.8504, abs=5e-5)
+        order = [nodes[i] for i in weighted_critical_node_order(adj, weights, k=3)]
+        assert order == ["US", "DE", "ES"]
+        assert PROVIDER.execute(PROVIDER.plan(PROVIDER.brief())).results["weighted_critical_nodes"] == order

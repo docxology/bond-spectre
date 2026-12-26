@@ -50,6 +50,8 @@ text.
 | `{{SPECTRE_NUM_ARTICULATION_POINTS}}`, `{{SPECTRE_ARTICULATION_NODES}}` | `network_geometry.articulation_points` |
 | `{{SPECTRE_NETWORK_EFFICIENCY}}` | `network_geometry.network_efficiency` |
 | `{{SPECTRE_CRITICAL_NODES}}` | `network_geometry.critical_node_order` |
+| `{{SPECTRE_WEIGHTED_NETWORK_EFFICIENCY}}` | `network_geometry.weighted_network_efficiency` with `traffic_intel.agency_traffic_volumes` |
+| `{{SPECTRE_WEIGHTED_CRITICAL_NODES}}` | `network_geometry.weighted_critical_node_order` with `traffic_intel.agency_traffic_volumes` |
 | `{{SPECTRE_TRAFFIC_TOTAL}}`, `{{SPECTRE_TRAFFIC_TOP_LINK}}` | `traffic_intel.total_traffic` / `heavy_hitters` |
 | `{{SPECTRE_MONITOR_ALLOCATION}}`, `{{SPECTRE_MONITOR_COVERAGE}}` | `traffic_intel.monitor_allocation` |
 | `{{SPECTRE_COMPROMISE_FRACTION}}`, `{{SPECTRE_LEADERSHIP_HIT_RATE}}`, `{{SPECTRE_MEAN_STEPS_TO_LEADERSHIP}}` | `infiltration.expected_damage` |

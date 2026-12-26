@@ -214,6 +214,7 @@ def generate_variables(
 
     keywords = ", ".join(str(k) for k in config.get("keywords", []))
     critical = ", ".join(str(c) for c in metrics["critical_nodes"])
+    weighted_critical = ", ".join(str(c) for c in metrics["weighted_critical_nodes"])
     monitor_allocation = ", ".join(str(a) for a in metrics["monitor_allocation"])
     set_cover_selection = ", ".join(str(a) for a in metrics["set_cover_selection"])
 
@@ -241,6 +242,8 @@ def generate_variables(
         "SPECTRE_NUM_ARTICULATION_POINTS": str(len(articulation_labels)),
         "SPECTRE_ARTICULATION_NODES": ", ".join(articulation_labels),
         "SPECTRE_CRITICAL_NODES": critical,
+        "SPECTRE_WEIGHTED_NETWORK_EFFICIENCY": f"{metrics['weighted_network_efficiency']:.4f}",
+        "SPECTRE_WEIGHTED_CRITICAL_NODES": weighted_critical,
         "SPECTRE_NUM_OBJECTIVES": str(len(runner.brief().objectives)),
         "SPECTRE_NUM_DOMAIN_MODULES": str(len(domain_module_names())),
         "SPECTRE_DOMAIN_MODULES": ", ".join(domain_module_names()),
