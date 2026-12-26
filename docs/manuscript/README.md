@@ -103,3 +103,8 @@ Name it `NN_title.md` with a two-digit prefix; the resolver picks up
 `[0-9][0-9]_*.md` in sorted order and ignores sidecars such as this README,
 `AGENTS.md`, `SYNTAX.md` and `preamble.md`. Keep the canonical numbering
 (`00`–`07`, `99`) so the section order matches the rest of the BOND fleet.
+
+
+## Resolved compliance snapshot
+
+`config.yaml` lists the resolved copies under `hydrated/` so the manuscript can be validated and rendered offline by `scripts/check_manuscript.py` without token placeholders. The tokenized numbered sources in this directory remain canonical for the repository's own pipeline. Run `uv run python scripts/z_generate_manuscript_variables.py` to regenerate the token-resolved sections in `output/manuscript/`, then `python scripts/refresh_hydrated_manuscript.py` to refresh the tracked `docs/manuscript/hydrated/` snapshot listed in `config.yaml`.

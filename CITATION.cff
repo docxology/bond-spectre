@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Spectre: NINE EYES — Special-Agent Mission Software"
+repository-code: "https://github.com/docxology/bond-spectre"
 abstract: >-
   BOND film package for Spectre (2015), mission codename NINE EYES. Six pure,
   deterministic analysis modules over one canonical dataset:
