@@ -51,8 +51,8 @@ metadata:
 # Render format toggles.
 render:
   formats:
-    pdf: false
-    html: false
+    pdf: true
+    html: true
     slides: false
     docx: false
     epub: false
