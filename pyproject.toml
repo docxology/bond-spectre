@@ -34,6 +34,9 @@ dev = [
     "types-PyYAML>=6.0",
 ]
 
+[project.urls]
+Repository = "https://github.com/docxology/bond-spectre"
+
 # Local path dependency on the FROZEN bond-api protocol (Layer 1). The pure
 # domain core in src/spectre/{surveillance_net,org_intel,network_geometry}.py
 # does NOT import bond-api (importable standalone); mission.py is the thin
