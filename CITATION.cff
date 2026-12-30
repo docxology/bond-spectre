@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "Cite this development version by repository and exact commit. The earlier source citation appears under references."
 title: "Spectre: NINE EYES — Special-Agent Mission Software"
 repository-code: "https://github.com/docxology/bond-spectre"
 abstract: >-
@@ -26,5 +26,15 @@ keywords:
   - compromise cascade
   - sensor-placement set cover
 license: MIT
-version: "0.1.0"
-date-released: "2026-08-04"
+version: "2026.12.29"
+references:
+  - type: software
+    title: "Spectre: NINE EYES — Special-Agent Mission Software"
+    authors:
+      - family-names: Friedman
+        given-names: Daniel Ari
+        orcid: "https://orcid.org/0000-0001-6232-9096"
+        affiliation: "Active Inference Institute"
+    repository-code: "https://github.com/docxology/bond-spectre"
+    version: "0.1.0"
+    date-released: "2026-08-04"

@@ -65,6 +65,6 @@ The achieved coverage and test count from the last real run are recorded in
 `docs/_generated/COUNTS.md`; this manuscript deliberately does not restate them,
 because a number quoted in prose is a number that can go stale.
 
-Release 0.1.0, dated 2026-08-04 (from
-`docs/manuscript/config.yaml`), hydrated on Darwin arm64 with Python
-3.14.10.
+Development version 2026.12.29. The original manuscript date is
+2026-08-04 (from `docs/manuscript/config.yaml`). The sections
+were hydrated on Darwin arm64 with Python 3.14.10.

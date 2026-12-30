@@ -65,6 +65,6 @@ The achieved coverage and test count from the last real run are recorded in
 `docs/_generated/COUNTS.md`; this manuscript deliberately does not restate them,
 because a number quoted in prose is a number that can go stale.
 
-Release {{SPECTRE_VERSION}}, dated {{SPECTRE_RELEASE_DATE}} (from
-`docs/manuscript/config.yaml`), hydrated on {{PLATFORM}} with Python
-{{PYTHON_VERSION}}.
+Development version {{SPECTRE_VERSION}}. The original manuscript date is
+{{SPECTRE_RELEASE_DATE}} (from `docs/manuscript/config.yaml`). The sections
+were hydrated on {{PLATFORM}} with Python {{PYTHON_VERSION}}.
