@@ -11,27 +11,20 @@ uv run python -c "import sys; sys.path.insert(0,'src'); from spectre.manuscript_
 
 | Metric | Value |
 | --- | --- |
-| Test count | 285 |
+| Test count | 286 |
 | Coverage (line+branch on `src/`) | 99.93% |
 | Statements / branches measured | 1090 / 436 |
 | Domain modules | 6 (infiltration, network_geometry, org_intel, signal_cover, surveillance_net, traffic_intel) |
 | Mission stages | 5 (brief, recon, plan, execute, debrief) |
 | Plan steps | 6 |
 | Registered gadgets | 6 |
-| Manuscript tokens | 43 (34 measured + 9 environment; see `ENVIRONMENT_TOKENS`) |
-| Claim-ledger rows | 34 (one per measured token, reconciled by `tests/test_claim_ledger.py`) |
+| Manuscript tokens | 45 (36 measured + 9 environment; see `ENVIRONMENT_TOKENS`) |
+| Claim-ledger rows | 36 (one per measured token, reconciled by `tests/test_claim_ledger.py`) |
 | Manuscript sections resolved | 9 (00–07, 99) |
 | Bibliography entries | 15 |
 
-Generated snapshot, refreshed 2026-12-25 on CPython 3.14.10 by `scripts/z_generate_counts.py`: the test-count, coverage
-percentage and statement/branch rows are read off the run that produced the coverage table above and
-nothing fails when they drift; refresh them from a real run when the snapshot is quoted. The inventory
-rows (domain modules, mission stages, gadgets, plan steps, tokens, sections, bibliography) are the ones
-asserted live. The module, gadget,
-plan-step and token counts are additionally asserted live by
-`tests/test_manuscript_variables.py::TestMeasuredInventories`, so drift between
-the code and those rows fails the suite rather than sitting here quietly. Those
-assertions compare the tokens against *literals* — an earlier revision compared
-each token to the expression that generates it (`int(token) == len(gadget_names())`
-where the token is `str(len(gadget_names()))`), which is `x == x` and could not
-fail for any code change.
+Generated on CPython 3.14.10 by `scripts/z_generate_counts.py`.
+Regenerate this snapshot before quoting it. The generator reads the test and
+coverage reports, counts the generated tokens and counts the claim-ledger rows.
+`tests/test_claim_ledger.py` compares every measured value to its recorded row.
+`TestMeasuredInventories` independently checks the module, gadget and plan-step counts.

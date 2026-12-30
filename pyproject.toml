@@ -11,7 +11,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spectre"
-version = "0.1.0"
+version = "2026.12.29"
 license = {text = "MIT"}
 description = "NINE EYES — surveillance-network, criminal-org intelligence, and network-geometry analysis for the BOND film suite (Spectre, 2015)"
 authors = [

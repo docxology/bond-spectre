@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import datetime as dt
 import json
 import platform
 import re
@@ -11,6 +10,11 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+import yaml
+
+import _boot  # noqa: F401 (adds src/ to sys.path)
+from spectre.manuscript_variables import generate_variables, measured_tokens
 
 ROOT = Path(__file__).resolve().parent.parent
 COUNTS = ROOT / "docs" / "_generated" / "COUNTS.md"
@@ -30,7 +34,7 @@ def main() -> int:
             "-q",
             "-p",
             "no:cacheprovider",
-            "--cov-fail-under=0",
+            "--cov-fail-under=90",
         ]
         result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
         output = result.stdout + result.stderr
@@ -41,7 +45,22 @@ def main() -> int:
             return 1
         totals = json.loads(cov_json.read_text(encoding="utf-8"))["totals"]
     text = COUNTS.read_text(encoding="utf-8")
-    today = dt.date.today().isoformat()
+    variables = generate_variables()
+    measured = measured_tokens(variables)
+    ledger = yaml.safe_load((ROOT / "data" / "claim_ledger.yaml").read_text(encoding="utf-8"))
+    text = re.sub(
+        r"(?m)^\| Manuscript tokens \|.*\|$",
+        f"| Manuscript tokens | {len(variables)} ({len(measured)} measured + "
+        f"{len(variables) - len(measured)} environment; see `ENVIRONMENT_TOKENS`) |",
+        text,
+        count=1,
+    )
+    text = re.sub(
+        r"(?m)^\| Claim-ledger rows \|.*\|$",
+        f"| Claim-ledger rows | {len(ledger['claims'])} (one per measured token, reconciled by `tests/test_claim_ledger.py`) |",
+        text,
+        count=1,
+    )
     text = re.sub(r"(?m)^\| Test count \|.*\|$", f"| Test count | {passed.group(1)} |", text, count=1)
     text = re.sub(
         r"(?m)^\| Coverage \(line\+branch on `src/`\) \|.*\|$",
@@ -56,8 +75,12 @@ def main() -> int:
         count=1,
     )
     text = re.sub(
-        r"Hand-recorded snapshot, dated \*\*[0-9-]+\*\* \([^)]*\)",
-        f"Generated snapshot, refreshed {today} on CPython {platform.python_version()} by `scripts/z_generate_counts.py`",
+        r"(?ms)^Generated (?:snapshot|on CPython).*?(?=\n\n|\Z)",
+        f"Generated on CPython {platform.python_version()} by `scripts/z_generate_counts.py`.\n"
+        "Regenerate this snapshot before quoting it. The generator reads the test and\n"
+        "coverage reports, counts the generated tokens and counts the claim-ledger rows.\n"
+        "`tests/test_claim_ledger.py` compares every measured value to its recorded row.\n"
+        "`TestMeasuredInventories` independently checks the module, gadget and plan-step counts.\n",
         text,
         count=1,
     )

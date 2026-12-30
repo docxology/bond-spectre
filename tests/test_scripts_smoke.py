@@ -119,3 +119,30 @@ class TestRecordCanonicality:
         assert raw == json.dumps(data, indent=2, sort_keys=True) + "\n", (
             "persisted debrief record is not key-sorted canonical JSON"
         )
+
+
+def test_refresh_publishes_linked_figures_and_rejects_missing_files(tmp_path: Path) -> None:
+    """The offline snapshot shares the publication PNGs and requires real inputs."""
+    import shutil
+
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    command = scripts / "refresh_hydrated_manuscript.py"
+    shutil.copyfile(SCRIPTS / command.name, command)
+    manuscript = tmp_path / "docs/manuscript"
+    manuscript.mkdir(parents=True)
+    (manuscript / "config.yaml").write_text("files: [hydrated/03_results.md]\n", encoding="utf-8")
+    rendered = tmp_path / "output/manuscript"
+    rendered.mkdir(parents=True)
+    name = "network_flow_centralization.png"
+    (rendered / "03_results.md").write_text(f"![Network](figures/{name})\n", encoding="utf-8")
+    missing = subprocess.run([sys.executable, str(command)], capture_output=True, text=True, check=False)
+    assert missing.returncode != 0 and name in missing.stderr
+    assert not (manuscript / "hydrated/03_results.md").exists()
+    generated = tmp_path / "output/figures" / name
+    generated.parent.mkdir()
+    shutil.copyfile(PROJECT_ROOT / "docs/manuscript/figures" / name, generated)
+    subprocess.run([sys.executable, str(command)], check=True)
+    saved = manuscript / "hydrated/03_results.md"
+    assert saved.read_text(encoding="utf-8") == f"![Network](../figures/{name})\n"
+    assert (manuscript / "figures" / name).read_bytes() == generated.read_bytes()

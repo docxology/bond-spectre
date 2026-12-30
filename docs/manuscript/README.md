@@ -10,7 +10,7 @@ every number in it is computed elsewhere and injected as a `{{TOKEN}}`.
 | [`00_abstract.md`](00_abstract.md) | What the package models and the headline measured results |
 | [`01_introduction.md`](01_introduction.md) | The Nine Eyes / SPECTRE setting and the intelligence questions asked |
 | [`02_methodology.md`](02_methodology.md) | The six models: centralization, cell structure, geometry, interception, cascade, cover |
-| [`03_results.md`](03_results.md) | Measured values over the canonical dataset, plus the network figure |
+| [`03_results.md`](03_results.md) | Measured values over the canonical dataset, plus the two generated figures |
 | [`04_conclusion.md`](04_conclusion.md) | What the measurements mean and what carries over |
 | [`05_experimental_setup.md`](05_experimental_setup.md) | The canonical dataset, determinism guarantees, software environment |
 | [`06_reproducibility.md`](06_reproducibility.md) | Exact regeneration commands, provenance, gates |
@@ -107,4 +107,14 @@ Name it `NN_title.md` with a two-digit prefix; the resolver picks up
 
 ## Resolved compliance snapshot
 
-`config.yaml` lists the resolved copies under `hydrated/` so the manuscript can be validated and rendered offline by `scripts/check_manuscript.py` without token placeholders. The tokenized numbered sources in this directory remain canonical for the repository's own pipeline. Run `uv run python scripts/z_generate_manuscript_variables.py` to regenerate the token-resolved sections in `output/manuscript/`, then `python scripts/refresh_hydrated_manuscript.py` to refresh the tracked `docs/manuscript/hydrated/` snapshot listed in `config.yaml`.
+The numbered sections are the source of record. The `files` list in
+`config.yaml` selects resolved copies under `hydrated/` for offline checks.
+After running the build and hydration steps above, refresh the tracked
+sections and both publication figures from the repository root.
+
+```bash
+uv run python scripts/refresh_hydrated_manuscript.py
+```
+
+The source and hydrated results use the same images under `figures/`.
+Review the section and image changes together before staging them.

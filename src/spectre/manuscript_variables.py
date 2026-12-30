@@ -186,7 +186,7 @@ def generate_variables(
     require_outputs: bool = True,
     provider: MissionRunner | None = None,
 ) -> dict[str, str]:
-    """Compute the ``{{TOKEN}}`` → value mapping for the manuscript.
+    """Map manuscript tokens to the generated values used in each section.
 
     Args:
         config_path: Override for ``docs/manuscript/config.yaml``.

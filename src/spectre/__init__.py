@@ -18,6 +18,6 @@ intentionally NOT re-exported here so importing ``spectre`` never requires
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "2026.12.29"
 
 __all__ = ["__version__"]
